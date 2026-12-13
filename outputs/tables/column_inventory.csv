@@ -1,0 +1,95 @@
+col_index,column_name,column_group,bronze_dtype,n_unique,is_constant,null_count,null_pct,sentinel_999999_count,sentinel_999999_pct,combined_null_or_sentinel_pct,other_negative_count,valid_min,valid_median,valid_max
+1,hospital_pk,Identifier / Geography / Metadata,String,5956,False,0,0.0,0,0.0,0.0,0,,,
+2,state,Identifier / Geography / Metadata,String,56,False,0,0.0,0,0.0,0.0,0,,,
+3,ccn,Identifier / Geography / Metadata,String,5922,False,2387,0.141,0,0.0,0.141,0,,,
+4,hospital_name,Identifier / Geography / Metadata,String,5239,False,0,0.0,0,0.0,0.0,0,,,
+5,address,Identifier / Geography / Metadata,String,5176,False,781,0.046,0,0.0,0.046,0,,,
+6,city,Identifier / Geography / Metadata,String,2971,False,742,0.044,0,0.0,0.044,0,,,
+7,zip,Identifier / Geography / Metadata,String,4558,False,10,0.001,0,0.0,0.001,0,,,
+8,hospital_subtype,Identifier / Geography / Metadata,String,4,False,0,0.0,0,0.0,0.0,0,,,
+9,fips_code,Identifier / Geography / Metadata,String,2731,False,1501,0.088,0,0.0,0.088,0,,,
+10,publication_date,Identifier / Geography / Metadata,Date,67,False,0,0.0,0,0.0,0.0,0,,,
+11,collection_week,Identifier / Geography / Metadata,Date,336,False,0,0.0,0,0.0,0.0,0,,,
+12,is_metro_micro,Identifier / Geography / Metadata,Boolean,2,False,0,0.0,0,0.0,0.0,0,,,
+13,total_beds_7_day_sum,Capacity / Occupancy / Census (7-Day Sum),Float64,10797,False,461136,27.152,148,0.009,27.161,0,0.0,490.0,35108.0
+14,all_adult_hospital_beds_7_day_sum,Capacity / Occupancy / Census (7-Day Sum),Float64,9613,False,473147,27.859,205,0.012,27.872,0,0.0,448.0,33460.0
+15,all_adult_hospital_inpatient_beds_7_day_sum,Capacity / Occupancy / Census (7-Day Sum),Float64,9738,False,11778,0.694,378,0.022,0.716,0,0.0,362.0,20137.0
+16,inpatient_beds_used_7_day_sum,Capacity / Occupancy / Census (7-Day Sum),Float64,10383,False,9306,0.548,7915,0.466,1.014,0,0.0,239.0,21431.0
+17,all_adult_hospital_inpatient_bed_occupied_7_day_sum,Capacity / Occupancy / Census (7-Day Sum),Float64,9467,False,6991,0.412,8765,0.516,0.928,0,0.0,219.0,18014.0
+18,total_adult_patients_hosp_confirmed_suspected_covid_7d_sum,Capacity / Occupancy / Census (7-Day Sum),Float64,2384,False,107965,6.357,127922,7.532,13.889,0,0.0,17.0,9114.0
+19,total_adult_patients_hospitalized_confirmed_covid_7_day_sum,Capacity / Occupancy / Census (7-Day Sum),Float64,2188,False,5681,0.335,136760,8.053,8.387,0,0.0,13.0,9110.0
+20,total_pediatric_patients_hosp_confirmed_suspected_covid_7d_sum,Capacity / Occupancy / Census (7-Day Sum),Float64,619,False,107955,6.357,95404,5.618,11.974,1,-1.0,0.0,853.0
+21,total_pediatric_patients_hospitalized_confirmed_covid_7_day_sum,Capacity / Occupancy / Census (7-Day Sum),Float64,389,False,6473,0.381,68584,4.038,4.419,0,0.0,0.0,747.0
+22,inpatient_beds_7_day_sum,Capacity / Occupancy / Census (7-Day Sum),Float64,10710,False,9472,0.558,226,0.013,0.571,0,0.0,392.0,23744.0
+23,total_icu_beds_7_day_sum,Capacity / Occupancy / Census (7-Day Sum),Float64,2697,False,4270,0.251,4112,0.242,0.494,0,0.0,43.0,5949.0
+24,total_staffed_adult_icu_beds_7_day_sum,Capacity / Occupancy / Census (7-Day Sum),Float64,2085,False,21527,1.268,4165,0.245,1.513,0,0.0,42.0,3904.0
+25,icu_beds_used_7_day_sum,Capacity / Occupancy / Census (7-Day Sum),Float64,2807,False,20671,1.217,27674,1.629,2.847,0,0.0,29.0,4055.0
+26,staffed_adult_icu_bed_occupancy_7_day_sum,Capacity / Occupancy / Census (7-Day Sum),Float64,2045,False,21232,1.25,27931,1.645,2.895,0,0.0,26.0,2799.0
+27,staffed_icu_adult_patients_confirmed_suspected_covid_7d_sum,Capacity / Occupancy / Census (7-Day Sum),Float64,818,False,112622,6.631,131535,7.745,14.376,0,0.0,0.0,9722.0
+28,staffed_icu_adult_patients_confirmed_covid_7_day_sum,Capacity / Occupancy / Census (7-Day Sum),Float64,713,False,21196,1.248,134796,7.937,9.185,0,0.0,0.0,1584.0
+29,total_patients_hospitalized_confirmed_influenza_7_day_sum,Capacity / Occupancy / Census (7-Day Sum),Float64,551,False,174524,10.276,100694,5.929,16.205,0,0.0,0.0,1199.0
+30,icu_patients_confirmed_influenza_7_day_sum,Capacity / Occupancy / Census (7-Day Sum),Float64,217,False,175005,10.305,45813,2.698,13.002,0,0.0,0.0,700.0
+31,total_patients_hosp_confirmed_influenza_and_covid_7d_sum,Capacity / Occupancy / Census (7-Day Sum),Float64,334,False,727907,42.86,19046,1.121,43.982,0,0.0,0.0,696.0
+32,total_beds_7_day_coverage,7-Day Reporting Coverage,Int8,8,False,0,0.0,0,0.0,0.0,0,0.0,7.0,7.0
+33,all_adult_hospital_beds_7_day_coverage,7-Day Reporting Coverage,Int8,8,False,0,0.0,0,0.0,0.0,0,0.0,7.0,7.0
+34,all_adult_hospital_inpatient_beds_7_day_coverage,7-Day Reporting Coverage,Int8,8,False,0,0.0,0,0.0,0.0,0,0.0,7.0,7.0
+35,inpatient_beds_used_7_day_coverage,7-Day Reporting Coverage,Int8,8,False,0,0.0,0,0.0,0.0,0,0.0,7.0,7.0
+36,all_adult_hospital_inpatient_bed_occupied_7_day_coverage,7-Day Reporting Coverage,Int8,8,False,0,0.0,0,0.0,0.0,0,0.0,7.0,7.0
+37,total_adult_patients_hosp_confirmed_suspected_covid_7d_cov,7-Day Reporting Coverage,Int8,8,False,0,0.0,0,0.0,0.0,0,0.0,7.0,7.0
+38,total_adult_patients_hospitalized_confirmed_covid_7_day_coverage,7-Day Reporting Coverage,Int8,8,False,0,0.0,0,0.0,0.0,0,0.0,7.0,7.0
+39,total_pediatric_patients_hosp_confirmed_suspected_covid_7d_cov,7-Day Reporting Coverage,Int8,8,False,0,0.0,0,0.0,0.0,0,0.0,7.0,7.0
+40,total_pediatric_patients_hosp_confirmed_covid_7d_cov,7-Day Reporting Coverage,Int8,8,False,0,0.0,0,0.0,0.0,0,0.0,7.0,7.0
+41,inpatient_beds_7_day_coverage,7-Day Reporting Coverage,Int8,8,False,0,0.0,0,0.0,0.0,0,0.0,7.0,7.0
+42,total_icu_beds_7_day_coverage,7-Day Reporting Coverage,Int8,8,False,0,0.0,0,0.0,0.0,0,0.0,7.0,7.0
+43,total_staffed_adult_icu_beds_7_day_coverage,7-Day Reporting Coverage,Int8,8,False,0,0.0,0,0.0,0.0,0,0.0,7.0,7.0
+44,icu_beds_used_7_day_coverage,7-Day Reporting Coverage,Int8,8,False,0,0.0,0,0.0,0.0,0,0.0,7.0,7.0
+45,staffed_adult_icu_bed_occupancy_7_day_coverage,7-Day Reporting Coverage,Int8,8,False,0,0.0,0,0.0,0.0,0,0.0,7.0,7.0
+46,staffed_icu_adult_patients_confirmed_suspected_covid_7d_cov,7-Day Reporting Coverage,Int8,8,False,0,0.0,0,0.0,0.0,0,0.0,7.0,7.0
+47,staffed_icu_adult_patients_confirmed_covid_7_day_coverage,7-Day Reporting Coverage,Int8,8,False,0,0.0,0,0.0,0.0,0,0.0,7.0,7.0
+48,total_patients_hospitalized_confirmed_influenza_7_day_coverage,7-Day Reporting Coverage,Int8,8,False,0,0.0,0,0.0,0.0,0,0.0,7.0,7.0
+49,icu_patients_confirmed_influenza_7_day_coverage,7-Day Reporting Coverage,Int8,8,False,0,0.0,0,0.0,0.0,0,0.0,7.0,7.0
+50,total_patients_hosp_confirmed_influenza_and_covid_7d_cov,7-Day Reporting Coverage,Int8,8,False,0,0.0,0,0.0,0.0,0,0.0,7.0,7.0
+51,previous_day_admission_adult_covid_confirmed_7_day_sum,Admissions & ED Visits (7-Day Sum),Float64,544,False,2704,0.159,381066,22.438,22.597,0,0.0,0.0,1144.0
+52,previous_day_admission_adult_covid_confirmed_18_19_7_day_sum,Admissions & ED Visits (7-Day Sum),Float64,37,False,24067,1.417,55154,3.248,4.665,0,0.0,0.0,123.0
+53,previous_day_admission_adult_covid_confirmed_20_29_7_day_sum,Admissions & ED Visits (7-Day Sum),Float64,74,False,55717,3.281,245049,14.429,17.709,0,0.0,0.0,147.0
+54,previous_day_admission_adult_covid_confirmed_30_39_7_day_sum,Admissions & ED Visits (7-Day Sum),Float64,85,False,56358,3.318,287433,16.924,20.243,1,-1.0,0.0,117.0
+55,previous_day_admission_adult_covid_confirmed_40_49_7_day_sum,Admissions & ED Visits (7-Day Sum),Float64,111,False,56200,3.309,313168,18.44,21.749,1,-1.0,0.0,192.0
+56,previous_day_admission_adult_covid_confirmed_50_59_7_day_sum,Admissions & ED Visits (7-Day Sum),Float64,138,False,53818,3.169,371192,21.856,25.025,1,-18.0,0.0,211.0
+57,previous_day_admission_adult_covid_confirmed_60_69_7_day_sum,Admissions & ED Visits (7-Day Sum),Float64,147,False,51017,3.004,419955,24.727,27.731,0,0.0,0.0,184.0
+58,previous_day_admission_adult_covid_confirmed_70_79_7_day_sum,Admissions & ED Visits (7-Day Sum),Float64,164,False,49590,2.92,439269,25.865,28.785,0,0.0,0.0,322.0
+59,previous_day_admission_adult_covid_confirmed_80plus_7_day_sum,Admissions & ED Visits (7-Day Sum),Float64,151,False,54627,3.217,436497,25.701,28.918,1,-1.0,0.0,252.0
+60,previous_day_admission_adult_covid_confirmed_unknown_7_day_sum,Admissions & ED Visits (7-Day Sum),Float64,363,False,16672,0.982,34143,2.01,2.992,0,0.0,0.0,1043.0
+61,previous_day_admission_pediatric_covid_confirmed_7_day_sum,Admissions & ED Visits (7-Day Sum),Float64,110,False,14152,0.833,90992,5.358,6.191,0,0.0,0.0,153.0
+62,previous_day_covid_ed_visits_7_day_sum,Admissions & ED Visits (7-Day Sum),Float64,2348,False,109815,6.466,122098,7.189,13.655,0,0.0,26.0,7473.0
+63,previous_day_admission_adult_covid_suspected_7_day_sum,Admissions & ED Visits (7-Day Sum),Float64,639,False,91166,5.368,221283,13.029,18.397,0,0.0,0.0,4005.0
+64,previous_day_admission_adult_covid_suspected_18_19_7_day_sum,Admissions & ED Visits (7-Day Sum),Float64,55,False,130735,7.698,48336,2.846,10.544,0,0.0,0.0,294.0
+65,previous_day_admission_adult_covid_suspected_20_29_7_day_sum,Admissions & ED Visits (7-Day Sum),Float64,125,False,158613,9.339,136101,8.014,17.353,0,0.0,0.0,431.0
+66,previous_day_admission_adult_covid_suspected_30_39_7_day_sum,Admissions & ED Visits (7-Day Sum),Float64,138,False,159180,9.373,154489,9.097,18.469,0,0.0,0.0,376.0
+67,previous_day_admission_adult_covid_suspected_40_49_7_day_sum,Admissions & ED Visits (7-Day Sum),Float64,127,False,159980,9.42,163641,9.635,19.055,0,0.0,0.0,532.0
+68,previous_day_admission_adult_covid_suspected_50_59_7_day_sum,Admissions & ED Visits (7-Day Sum),Float64,151,False,157852,9.295,182388,10.739,20.034,1,-1.0,0.0,621.0
+69,previous_day_admission_adult_covid_suspected_60_69_7_day_sum,Admissions & ED Visits (7-Day Sum),Float64,181,False,156516,9.216,193625,11.401,20.617,0,0.0,0.0,579.0
+70,previous_day_admission_adult_covid_suspected_70_79_7_day_sum,Admissions & ED Visits (7-Day Sum),Float64,174,False,156882,9.237,195622,11.518,20.756,0,0.0,0.0,471.0
+71,previous_day_admission_adult_covid_suspected_80plus_7_day_sum,Admissions & ED Visits (7-Day Sum),Float64,163,False,162814,9.587,191603,11.282,20.869,0,0.0,0.0,821.0
+72,previous_day_admission_adult_covid_suspected_unknown_7_day_sum,Admissions & ED Visits (7-Day Sum),Float64,373,False,122940,7.239,20679,1.218,8.456,1,-1.0,0.0,2066.0
+73,previous_day_admission_pediatric_covid_suspected_7_day_sum,Admissions & ED Visits (7-Day Sum),Float64,364,False,121590,7.159,75658,4.455,11.614,0,0.0,0.0,3276.0
+74,previous_day_total_ed_visits_7_day_sum,Admissions & ED Visits (7-Day Sum),Float64,6565,False,105205,6.195,4156,0.245,6.439,0,0.0,315.0,66709.0
+75,previous_day_admission_influenza_confirmed_7_day_sum,Admissions & ED Visits (7-Day Sum),Float64,187,False,174989,10.304,138169,8.136,18.439,0,0.0,0.0,330.0
+76,total_beds_7_day_avg,Capacity / Occupancy / Census (7-Day Avg),Float64,12518,False,461136,27.152,1483,0.087,27.24,0,0.0,72.3,5015.4
+77,all_adult_hospital_beds_7_day_avg,Capacity / Occupancy / Census (7-Day Avg),Float64,11139,False,473147,27.859,2769,0.163,28.023,0,0.0,67.0,4780.0
+78,all_adult_hospital_inpatient_beds_7_day_avg,Capacity / Occupancy / Census (7-Day Avg),Float64,10958,False,11778,0.694,8895,0.524,1.217,0,0.0,53.0,2876.7
+79,inpatient_beds_used_7_day_avg,Capacity / Occupancy / Census (7-Day Avg),Float64,12069,False,9306,0.548,137849,8.117,8.665,0,0.0,44.4,3061.6
+80,all_adult_hospital_inpatient_bed_occupied_7_day_avg,Capacity / Occupancy / Census (7-Day Avg),Float64,10857,False,6991,0.412,142108,8.367,8.779,0,0.0,40.6,2573.4
+81,total_adult_patients_hosp_confirmed_suspected_covid_7d_avg,Capacity / Occupancy / Census (7-Day Avg),Float64,2655,False,107965,6.357,534920,31.497,37.854,0,0.0,5.7,1302.0
+82,total_adult_patients_hospitalized_confirmed_covid_7_day_avg,Capacity / Occupancy / Census (7-Day Avg),Float64,2427,False,5681,0.335,576821,33.964,34.298,0,0.0,4.6,1301.4
+83,total_pediatric_patients_hosp_confirmed_suspected_covid_7d_avg,Capacity / Occupancy / Census (7-Day Avg),Float64,665,False,107955,6.357,181791,10.704,17.061,1,-0.1,0.0,121.9
+84,total_pediatric_patients_hospitalized_confirmed_covid_7_day_avg,Capacity / Occupancy / Census (7-Day Avg),Float64,410,False,6473,0.381,134809,7.938,8.319,0,0.0,0.0,106.7
+85,inpatient_beds_7_day_avg,Capacity / Occupancy / Census (7-Day Avg),Float64,12237,False,9472,0.558,6522,0.384,0.942,0,0.0,58.0,3392.0
+86,total_icu_beds_7_day_avg,Capacity / Occupancy / Census (7-Day Avg),Float64,3035,False,4270,0.251,85803,5.052,5.304,0,0.0,8.0,849.9
+87,total_staffed_adult_icu_beds_7_day_avg,Capacity / Occupancy / Census (7-Day Avg),Float64,2487,False,21527,1.268,86162,5.073,6.341,0,0.0,7.0,557.7
+88,icu_beds_used_7_day_avg,Capacity / Occupancy / Census (7-Day Avg),Float64,3328,False,20671,1.217,210178,12.376,13.593,0,0.0,5.7,579.3
+89,staffed_adult_icu_bed_occupancy_7_day_avg,Capacity / Occupancy / Census (7-Day Avg),Float64,2464,False,21232,1.25,212891,12.535,13.785,0,0.0,5.3,399.9
+90,staffed_icu_adult_patients_confirmed_suspected_covid_7d_avg,Capacity / Occupancy / Census (7-Day Avg),Float64,897,False,112622,6.631,512071,30.151,36.783,0,0.0,0.0,1388.9
+91,staffed_icu_adult_patients_confirmed_covid_7_day_avg,Capacity / Occupancy / Census (7-Day Avg),Float64,842,False,21196,1.248,514279,30.281,31.529,0,0.0,0.0,233.2
+92,total_patients_hospitalized_confirmed_influenza_7_day_avg,Capacity / Occupancy / Census (7-Day Avg),Float64,585,False,174524,10.276,249589,14.696,24.972,0,0.0,0.0,171.3
+93,icu_patients_confirmed_influenza_7_day_avg,Capacity / Occupancy / Census (7-Day Avg),Float64,199,False,175005,10.305,92981,5.475,15.779,0,0.0,0.0,100.0
+94,total_patients_hosp_confirmed_influenza_and_covid_7d_avg,Capacity / Occupancy / Census (7-Day Avg),Float64,379,False,727907,42.86,37708,2.22,45.08,0,0.0,0.0,197.0

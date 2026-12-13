@@ -1,0 +1,6 @@
+method,sample_n,flagged_count,flagged_pct,overlap_with_IF_count,jaccard_with_IF
+Stratified IQR,50001,2120,4.24,673,0.2766
+Robust Z (>3.5),50001,1639,3.278,459,0.2119
+Temporal (8w),50001,1887,3.774,354,0.1405
+Isolation Forest (2%),50001,986,1.972,986,1.0
+"LOF (2%, 50k sample)",50001,1000,2.0,123,0.066

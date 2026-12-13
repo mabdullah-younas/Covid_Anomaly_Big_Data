@@ -1,0 +1,10 @@
+scenario,magnitude,injected_n,temporal_robust_z_recall_pct,isolation_forest_recall_pct,combined_hybrid_recall_pct
+COVID Admissions Surge,Moderate (+25),20000,61.66,14.23,65.23
+COVID Admissions Surge,Severe (+60),20000,85.65,76.5,93.36
+COVID Admissions Surge,Extreme (+120),20000,94.64,97.52,99.52
+Inpatient Occupancy Spike,Moderate (+18 pp),20000,60.37,2.76,61.6
+Inpatient Occupancy Spike,Severe (+30 pp),20000,86.51,15.63,88.74
+Inpatient Occupancy Spike,Extreme (+45 pp),20000,94.56,40.31,96.45
+Available Beds Drop,Moderate (-30 beds),20000,60.28,0.65,60.52
+Available Beds Drop,Severe (-70 beds),20000,89.28,2.54,89.58
+Available Beds Drop,Extreme (-140 beds),20000,97.71,4.23,97.83

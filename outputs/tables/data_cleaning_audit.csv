@@ -1,0 +1,17 @@
+audit_item,record_count,pct_reference,decision_and_rationale
+Bronze original records,1698334,100.0,Preserved verbatim from raw HHS CSV
+Exact duplicate rows identified,0,0.0,None found
+"Duplicate (hospital_pk, collection_week) in Bronze",0,0.0,None found
+Legacy Friday-anchored rows excluded,774440,45.6,Excluded from Silver to prevent 2-day overlapping double-counting (2020-07-31 to 2023-06-09)
+Silver records retained (Sunday-anchored series),923894,54.4,"Consistent 186-week panel (2020-08-02 to 2024-02-18), 5,155 unique hospitals"
+Rows with >=1 HHS -999999 privacy sentinel (converted to null),777015,84.1,Preserved via suppression flags; never imputed to 0
+Rows with >=1 true missing numeric value,461498,49.95,Preserved via n_true_null_cols; never imputed to 0
+Rows with non-sentinel negative value error,1,0.0001,Invalid negative cells set to null; row retained & flagged
+Rows with inpatient occupancy > 100%,3912,0.42,Retained & flagged (could be surge overflow or reporting error)
+Rows with inpatient occupancy > 150%,0,0.0,Retained & flagged as high-severity reporting inconsistency
+Rows with adult ICU occupancy > 100%,2772,0.3,Retained & flagged (could be surge ICU overflow or reporting error)
+Rows with adult ICU occupancy > 150%,0,0.0,Retained & flagged as high-severity reporting inconsistency
+Rows with COVID adult census > adult occupied beds,731,0.079,Retained & flagged as logical reporting inconsistency
+Rows with COVID ICU census > adult ICU occupied beds,0,0.0,Retained & flagged as logical reporting inconsistency
+Rows with partial-week reporting (< 7 days),41068,4.45,Retained & flagged via coverage indicators
+Rows with any strict reporting inconsistency flag,732,0.08,Used in Notebook 07 to distinguish Category 2 reporting anomalies

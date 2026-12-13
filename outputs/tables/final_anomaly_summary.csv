@@ -1,0 +1,5 @@
+anomaly_category,hospital_weeks,unique_hospitals,median_inpatient_occ_pct,median_icu_occ_pct,median_covid_admissions,median_max_robust_z,pct_of_panel
+Normal,851073,5155,66.67,77.25,0.0,0.16,92.118
+Category 3: Requires Further Investigation,46433,4492,77.4,83.74,18.0,1.79,5.026
+Category 1: Operational Anomaly,24174,3064,83.08,89.69,52.0,4.55,2.617
+Category 2: Reporting / Data-Quality Anomaly,2214,611,94.81,92.53,12.0,1.96,0.24

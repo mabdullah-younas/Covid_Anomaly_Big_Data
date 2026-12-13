@@ -1,0 +1,95 @@
+column_name,column_group,null_count,null_pct,sentinel_999999_count,sentinel_999999_pct,combined_null_or_sentinel_pct,other_negative_count
+total_patients_hosp_confirmed_influenza_and_covid_7d_avg,Capacity / Occupancy / Census (7-Day Avg),727907,42.86,37708,2.22,45.08,0
+total_patients_hosp_confirmed_influenza_and_covid_7d_sum,Capacity / Occupancy / Census (7-Day Sum),727907,42.86,19046,1.121,43.982,0
+total_adult_patients_hosp_confirmed_suspected_covid_7d_avg,Capacity / Occupancy / Census (7-Day Avg),107965,6.357,534920,31.497,37.854,0
+staffed_icu_adult_patients_confirmed_suspected_covid_7d_avg,Capacity / Occupancy / Census (7-Day Avg),112622,6.631,512071,30.151,36.783,0
+total_adult_patients_hospitalized_confirmed_covid_7_day_avg,Capacity / Occupancy / Census (7-Day Avg),5681,0.335,576821,33.964,34.298,0
+staffed_icu_adult_patients_confirmed_covid_7_day_avg,Capacity / Occupancy / Census (7-Day Avg),21196,1.248,514279,30.281,31.529,0
+previous_day_admission_adult_covid_confirmed_80plus_7_day_sum,Admissions & ED Visits (7-Day Sum),54627,3.217,436497,25.701,28.918,1
+previous_day_admission_adult_covid_confirmed_70_79_7_day_sum,Admissions & ED Visits (7-Day Sum),49590,2.92,439269,25.865,28.785,0
+all_adult_hospital_beds_7_day_avg,Capacity / Occupancy / Census (7-Day Avg),473147,27.859,2769,0.163,28.023,0
+all_adult_hospital_beds_7_day_sum,Capacity / Occupancy / Census (7-Day Sum),473147,27.859,205,0.012,27.872,0
+previous_day_admission_adult_covid_confirmed_60_69_7_day_sum,Admissions & ED Visits (7-Day Sum),51017,3.004,419955,24.727,27.731,0
+total_beds_7_day_avg,Capacity / Occupancy / Census (7-Day Avg),461136,27.152,1483,0.087,27.24,0
+total_beds_7_day_sum,Capacity / Occupancy / Census (7-Day Sum),461136,27.152,148,0.009,27.161,0
+previous_day_admission_adult_covid_confirmed_50_59_7_day_sum,Admissions & ED Visits (7-Day Sum),53818,3.169,371192,21.856,25.025,1
+total_patients_hospitalized_confirmed_influenza_7_day_avg,Capacity / Occupancy / Census (7-Day Avg),174524,10.276,249589,14.696,24.972,0
+previous_day_admission_adult_covid_confirmed_7_day_sum,Admissions & ED Visits (7-Day Sum),2704,0.159,381066,22.438,22.597,0
+previous_day_admission_adult_covid_confirmed_40_49_7_day_sum,Admissions & ED Visits (7-Day Sum),56200,3.309,313168,18.44,21.749,1
+previous_day_admission_adult_covid_suspected_80plus_7_day_sum,Admissions & ED Visits (7-Day Sum),162814,9.587,191603,11.282,20.869,0
+previous_day_admission_adult_covid_suspected_70_79_7_day_sum,Admissions & ED Visits (7-Day Sum),156882,9.237,195622,11.518,20.756,0
+previous_day_admission_adult_covid_suspected_60_69_7_day_sum,Admissions & ED Visits (7-Day Sum),156516,9.216,193625,11.401,20.617,0
+previous_day_admission_adult_covid_confirmed_30_39_7_day_sum,Admissions & ED Visits (7-Day Sum),56358,3.318,287433,16.924,20.243,1
+previous_day_admission_adult_covid_suspected_50_59_7_day_sum,Admissions & ED Visits (7-Day Sum),157852,9.295,182388,10.739,20.034,1
+previous_day_admission_adult_covid_suspected_40_49_7_day_sum,Admissions & ED Visits (7-Day Sum),159980,9.42,163641,9.635,19.055,0
+previous_day_admission_adult_covid_suspected_30_39_7_day_sum,Admissions & ED Visits (7-Day Sum),159180,9.373,154489,9.097,18.469,0
+previous_day_admission_influenza_confirmed_7_day_sum,Admissions & ED Visits (7-Day Sum),174989,10.304,138169,8.136,18.439,0
+previous_day_admission_adult_covid_suspected_7_day_sum,Admissions & ED Visits (7-Day Sum),91166,5.368,221283,13.029,18.397,0
+previous_day_admission_adult_covid_confirmed_20_29_7_day_sum,Admissions & ED Visits (7-Day Sum),55717,3.281,245049,14.429,17.709,0
+previous_day_admission_adult_covid_suspected_20_29_7_day_sum,Admissions & ED Visits (7-Day Sum),158613,9.339,136101,8.014,17.353,0
+total_pediatric_patients_hosp_confirmed_suspected_covid_7d_avg,Capacity / Occupancy / Census (7-Day Avg),107955,6.357,181791,10.704,17.061,1
+total_patients_hospitalized_confirmed_influenza_7_day_sum,Capacity / Occupancy / Census (7-Day Sum),174524,10.276,100694,5.929,16.205,0
+icu_patients_confirmed_influenza_7_day_avg,Capacity / Occupancy / Census (7-Day Avg),175005,10.305,92981,5.475,15.779,0
+staffed_icu_adult_patients_confirmed_suspected_covid_7d_sum,Capacity / Occupancy / Census (7-Day Sum),112622,6.631,131535,7.745,14.376,0
+total_adult_patients_hosp_confirmed_suspected_covid_7d_sum,Capacity / Occupancy / Census (7-Day Sum),107965,6.357,127922,7.532,13.889,0
+staffed_adult_icu_bed_occupancy_7_day_avg,Capacity / Occupancy / Census (7-Day Avg),21232,1.25,212891,12.535,13.785,0
+previous_day_covid_ed_visits_7_day_sum,Admissions & ED Visits (7-Day Sum),109815,6.466,122098,7.189,13.655,0
+icu_beds_used_7_day_avg,Capacity / Occupancy / Census (7-Day Avg),20671,1.217,210178,12.376,13.593,0
+icu_patients_confirmed_influenza_7_day_sum,Capacity / Occupancy / Census (7-Day Sum),175005,10.305,45813,2.698,13.002,0
+total_pediatric_patients_hosp_confirmed_suspected_covid_7d_sum,Capacity / Occupancy / Census (7-Day Sum),107955,6.357,95404,5.618,11.974,1
+previous_day_admission_pediatric_covid_suspected_7_day_sum,Admissions & ED Visits (7-Day Sum),121590,7.159,75658,4.455,11.614,0
+previous_day_admission_adult_covid_suspected_18_19_7_day_sum,Admissions & ED Visits (7-Day Sum),130735,7.698,48336,2.846,10.544,0
+staffed_icu_adult_patients_confirmed_covid_7_day_sum,Capacity / Occupancy / Census (7-Day Sum),21196,1.248,134796,7.937,9.185,0
+all_adult_hospital_inpatient_bed_occupied_7_day_avg,Capacity / Occupancy / Census (7-Day Avg),6991,0.412,142108,8.367,8.779,0
+inpatient_beds_used_7_day_avg,Capacity / Occupancy / Census (7-Day Avg),9306,0.548,137849,8.117,8.665,0
+previous_day_admission_adult_covid_suspected_unknown_7_day_sum,Admissions & ED Visits (7-Day Sum),122940,7.239,20679,1.218,8.456,1
+total_adult_patients_hospitalized_confirmed_covid_7_day_sum,Capacity / Occupancy / Census (7-Day Sum),5681,0.335,136760,8.053,8.387,0
+total_pediatric_patients_hospitalized_confirmed_covid_7_day_avg,Capacity / Occupancy / Census (7-Day Avg),6473,0.381,134809,7.938,8.319,0
+previous_day_total_ed_visits_7_day_sum,Admissions & ED Visits (7-Day Sum),105205,6.195,4156,0.245,6.439,0
+total_staffed_adult_icu_beds_7_day_avg,Capacity / Occupancy / Census (7-Day Avg),21527,1.268,86162,5.073,6.341,0
+previous_day_admission_pediatric_covid_confirmed_7_day_sum,Admissions & ED Visits (7-Day Sum),14152,0.833,90992,5.358,6.191,0
+total_icu_beds_7_day_avg,Capacity / Occupancy / Census (7-Day Avg),4270,0.251,85803,5.052,5.304,0
+previous_day_admission_adult_covid_confirmed_18_19_7_day_sum,Admissions & ED Visits (7-Day Sum),24067,1.417,55154,3.248,4.665,0
+total_pediatric_patients_hospitalized_confirmed_covid_7_day_sum,Capacity / Occupancy / Census (7-Day Sum),6473,0.381,68584,4.038,4.419,0
+previous_day_admission_adult_covid_confirmed_unknown_7_day_sum,Admissions & ED Visits (7-Day Sum),16672,0.982,34143,2.01,2.992,0
+staffed_adult_icu_bed_occupancy_7_day_sum,Capacity / Occupancy / Census (7-Day Sum),21232,1.25,27931,1.645,2.895,0
+icu_beds_used_7_day_sum,Capacity / Occupancy / Census (7-Day Sum),20671,1.217,27674,1.629,2.847,0
+total_staffed_adult_icu_beds_7_day_sum,Capacity / Occupancy / Census (7-Day Sum),21527,1.268,4165,0.245,1.513,0
+all_adult_hospital_inpatient_beds_7_day_avg,Capacity / Occupancy / Census (7-Day Avg),11778,0.694,8895,0.524,1.217,0
+inpatient_beds_used_7_day_sum,Capacity / Occupancy / Census (7-Day Sum),9306,0.548,7915,0.466,1.014,0
+inpatient_beds_7_day_avg,Capacity / Occupancy / Census (7-Day Avg),9472,0.558,6522,0.384,0.942,0
+all_adult_hospital_inpatient_bed_occupied_7_day_sum,Capacity / Occupancy / Census (7-Day Sum),6991,0.412,8765,0.516,0.928,0
+all_adult_hospital_inpatient_beds_7_day_sum,Capacity / Occupancy / Census (7-Day Sum),11778,0.694,378,0.022,0.716,0
+inpatient_beds_7_day_sum,Capacity / Occupancy / Census (7-Day Sum),9472,0.558,226,0.013,0.571,0
+total_icu_beds_7_day_sum,Capacity / Occupancy / Census (7-Day Sum),4270,0.251,4112,0.242,0.494,0
+ccn,Identifier / Geography / Metadata,2387,0.141,0,0.0,0.141,0
+fips_code,Identifier / Geography / Metadata,1501,0.088,0,0.0,0.088,0
+address,Identifier / Geography / Metadata,781,0.046,0,0.0,0.046,0
+city,Identifier / Geography / Metadata,742,0.044,0,0.0,0.044,0
+zip,Identifier / Geography / Metadata,10,0.001,0,0.0,0.001,0
+collection_week,Identifier / Geography / Metadata,0,0.0,0,0.0,0.0,0
+hospital_subtype,Identifier / Geography / Metadata,0,0.0,0,0.0,0.0,0
+publication_date,Identifier / Geography / Metadata,0,0.0,0,0.0,0.0,0
+hospital_name,Identifier / Geography / Metadata,0,0.0,0,0.0,0.0,0
+hospital_pk,Identifier / Geography / Metadata,0,0.0,0,0.0,0.0,0
+state,Identifier / Geography / Metadata,0,0.0,0,0.0,0.0,0
+is_metro_micro,Identifier / Geography / Metadata,0,0.0,0,0.0,0.0,0
+total_patients_hosp_confirmed_influenza_and_covid_7d_cov,7-Day Reporting Coverage,0,0.0,0,0.0,0.0,0
+total_patients_hospitalized_confirmed_influenza_7_day_coverage,7-Day Reporting Coverage,0,0.0,0,0.0,0.0,0
+icu_patients_confirmed_influenza_7_day_coverage,7-Day Reporting Coverage,0,0.0,0,0.0,0.0,0
+all_adult_hospital_inpatient_beds_7_day_coverage,7-Day Reporting Coverage,0,0.0,0,0.0,0.0,0
+all_adult_hospital_beds_7_day_coverage,7-Day Reporting Coverage,0,0.0,0,0.0,0.0,0
+total_beds_7_day_coverage,7-Day Reporting Coverage,0,0.0,0,0.0,0.0,0
+staffed_icu_adult_patients_confirmed_covid_7_day_coverage,7-Day Reporting Coverage,0,0.0,0,0.0,0.0,0
+inpatient_beds_used_7_day_coverage,7-Day Reporting Coverage,0,0.0,0,0.0,0.0,0
+all_adult_hospital_inpatient_bed_occupied_7_day_coverage,7-Day Reporting Coverage,0,0.0,0,0.0,0.0,0
+total_adult_patients_hosp_confirmed_suspected_covid_7d_cov,7-Day Reporting Coverage,0,0.0,0,0.0,0.0,0
+total_adult_patients_hospitalized_confirmed_covid_7_day_coverage,7-Day Reporting Coverage,0,0.0,0,0.0,0.0,0
+total_pediatric_patients_hosp_confirmed_suspected_covid_7d_cov,7-Day Reporting Coverage,0,0.0,0,0.0,0.0,0
+total_pediatric_patients_hosp_confirmed_covid_7d_cov,7-Day Reporting Coverage,0,0.0,0,0.0,0.0,0
+inpatient_beds_7_day_coverage,7-Day Reporting Coverage,0,0.0,0,0.0,0.0,0
+total_icu_beds_7_day_coverage,7-Day Reporting Coverage,0,0.0,0,0.0,0.0,0
+total_staffed_adult_icu_beds_7_day_coverage,7-Day Reporting Coverage,0,0.0,0,0.0,0.0,0
+icu_beds_used_7_day_coverage,7-Day Reporting Coverage,0,0.0,0,0.0,0.0,0
+staffed_adult_icu_bed_occupancy_7_day_coverage,7-Day Reporting Coverage,0,0.0,0,0.0,0.0,0
+staffed_icu_adult_patients_confirmed_suspected_covid_7d_cov,7-Day Reporting Coverage,0,0.0,0,0.0,0.0,0

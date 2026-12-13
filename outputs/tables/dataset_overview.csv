@@ -1,0 +1,16 @@
+metric,value
+raw_csv_size_mb,630.31
+bronze_parquet_size_mb,76.29
+compression_reduction_pct,87.9
+total_rows,1698334
+total_columns,94
+exact_duplicate_rows,0
+duplicate_hospital_pk_collection_week,0
+unique_hospital_pk,5956
+unique_ccn,5921
+unique_hospital_name,5239
+unique_states_and_territories,56
+collection_week_min,2020-07-31
+collection_week_max,2024-02-18
+unique_collection_weeks,336
+unique_publication_dates,67

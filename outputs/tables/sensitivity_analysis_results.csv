@@ -1,0 +1,7 @@
+method,parameter,flagged_rows,flagged_pct
+Hospital Robust Z-Score,Z > 3.0,33470,3.623
+Hospital Robust Z-Score,Z > 3.5,26271,2.844
+Hospital Robust Z-Score,Z > 4.0,20902,2.262
+Isolation Forest (Full 10),contamination = 0.01,8038,0.87
+Isolation Forest (Full 10),contamination = 0.02,16076,1.74
+Isolation Forest (Full 10),contamination = 0.05,40189,4.35

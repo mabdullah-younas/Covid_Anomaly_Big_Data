@@ -1,0 +1,6 @@
+model_name,algorithm,feature_set,n_rows_scored,contamination,hyperparameters,train_score_seconds,peak_traced_mb,flagged_count,flagged_pct
+IsolationForest_Full10_c01,IsolationForest,Full (10 operational + temporal features),803777,0.01,"n_estimators=150, max_samples=256, random_state=42",29.31,166.8,8038,1.0
+IsolationForest_Full10_c02,IsolationForest,Full (10 operational + temporal features),803777,0.02,"n_estimators=150, max_samples=256, random_state=42",29.31,166.8,16076,2.0
+IsolationForest_Full10_c05,IsolationForest,Full (10 operational + temporal features),803777,0.05,"n_estimators=150, max_samples=256, random_state=42",29.31,166.8,40189,5.0
+IsolationForest_Core06_c02,IsolationForest,Core (6 inpatient + admission features),803777,0.02,"n_estimators=150, max_samples=256, random_state=42",27.98,166.83,16076,2.0
+LOF_Stratified50k_c02,LocalOutlierFactor,"Full (10 features, RobustScaler, stratified 50k sample)",50001,0.02,"n_neighbors=35, contamination=0.02, RobustScaler",2.39,88.4,1000,2.0

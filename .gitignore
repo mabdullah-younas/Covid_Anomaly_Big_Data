@@ -1,0 +1,32 @@
+# Python & Virtual Environment
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# Large Data Files (exceed GitHub 100 MB limit — regenerate via pipeline)
+data/raw/*.csv
+data/raw/*.parquet
+data/processed/*.parquet
+outputs/anomaly_results/*.parquet
+
+# Keep directory structure in Git
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!outputs/figures/.gitkeep
+!outputs/tables/.gitkeep
+!outputs/anomaly_results/.gitkeep
+
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

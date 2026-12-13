@@ -1,0 +1,7 @@
+method,flagged_rows,flagged_pct,unique_hospitals_flagged
+"Stratified IQR (1.5x, subtype x size)",35885,3.884,3141
+Hospital Robust Z-Score (|Z| > 3.5),28383,3.072,2645
+"Past-Only Temporal Rolling (8w, Z > 3.5)",30336,3.283,4211
+Any Statistical Method (>=1),68697,7.436,4505
+Consensus Statistical (>=2 methods),20855,2.257,2713
+Unanimous Statistical (All 3 methods),5052,0.547,1543

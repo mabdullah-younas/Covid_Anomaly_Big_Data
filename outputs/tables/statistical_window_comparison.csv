@@ -1,0 +1,4 @@
+rolling_window_weeks,admission_spike_flags,admission_spike_pct,inpatient_occ_spike_flags,inpatient_occ_spike_pct
+4,9998,1.082,7080,0.766
+8,14234,1.541,8590,0.93
+12,15878,1.719,9017,0.976

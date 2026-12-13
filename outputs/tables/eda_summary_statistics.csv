@@ -1,0 +1,13 @@
+variable,valid_n,valid_pct,mean,std,min,p25,median,p75,p95,p99,max,skewness
+inpatient_beds_7_day_avg,915774,99.12,139.52,201.49,0.0,25.0,57.0,181.1,518.0,921.0,3392.0,3.8
+inpatient_beds_used_7_day_avg,843325,91.28,112.43,170.9,0.0,13.3,43.9,146.4,436.1,801.0,3061.6,3.83
+inpatient_occupancy_pct,837326,90.63,65.16,23.4,0.0,47.78,67.97,84.65,98.25,100.0,145.0,-0.43
+total_staffed_adult_icu_beds_7_day_avg,866252,93.76,16.67,28.33,0.0,0.0,7.0,20.0,69.7,134.0,557.7,3.69
+staffed_adult_icu_bed_occupancy_7_day_avg,796661,86.23,13.07,23.72,0.0,0.0,5.1,15.4,57.7,112.9,349.0,3.89
+icu_occupancy_pct,452973,49.03,73.39,22.48,0.0,60.31,78.57,91.0,100.0,100.0,150.0,-1.09
+available_inpatient_beds_avg,842406,91.18,37.87,53.96,-94.0,8.4,18.9,46.1,136.3,245.7,1396.3,4.56
+total_adult_patients_hospitalized_confirmed_covid_7_day_avg,600851,65.03,10.37,21.09,0.0,0.0,4.3,12.0,44.6,98.1,1301.4,6.63
+staffed_icu_adult_patients_confirmed_covid_7_day_avg,634186,68.64,1.65,5.17,0.0,0.0,0.0,0.0,10.4,24.1,233.2,6.11
+previous_day_admission_adult_covid_confirmed_7_day_sum,711515,77.01,8.69,19.05,0.0,0.0,0.0,10.0,37.0,84.0,1144.0,8.2
+previous_day_covid_ed_visits_7_day_sum,757133,81.95,71.76,136.3,0.0,4.0,25.0,83.0,296.0,599.0,7439.0,7.05
+previous_day_total_ed_visits_7_day_sum,821751,88.94,531.9,672.12,0.0,80.0,321.0,768.0,1721.0,2799.0,66709.0,6.88
