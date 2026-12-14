@@ -18,16 +18,16 @@ Hospital capacity surveillance data is noisy, skewed, and subject to privacy sup
 ## System Architecture
 
 ```mermaid
-flowchart TD
-    A["Raw HHS/CDC CSV<br/>630.31 MB · 1,698,334 × 94"] --> B["Bronze Layer (NB 01)<br/>Zstd Parquet · 76.29 MB (87.9% compression)<br/>Preserves leading-zero IDs (hospital_pk, ccn, zip, fips)"]
-    B --> C["Silver Layer (NB 02)<br/>Sunday-Anchored Panel: 923,894 rows · 5,155 hospitals · 186 weeks<br/>Replaces -999999 sentinels & negative errors with null + explicit DQ flags"]
-    C --> D["Gold Layer (NB 04)<br/>Capacity ratios, size tiers & strictly past-only shift(1) rolling stats<br/>Verified by automated perturbation anti-leakage assertion"]
-    D --> E1["Statistical Detectors (NB 05)<br/>1. Stratified IQR (subtype × size)<br/>2. Hospital Robust Z (1.4826 × MAD)<br/>3. Past-Only 8w Rolling Robust Z"]
-    D --> E2["Unsupervised ML (NB 06)<br/>1. Isolation Forest (803,777 rows, 29.3s)<br/>2. Local Outlier Factor (50,001-row benchmark)"]
-    E1 --> F["3-Category Evidence Classifier (NB 07)<br/>Cat 1: Operational · Cat 2: Reporting/DQ · Cat 3: Investigate"]
+flowchart LR
+    A["Raw HHS CSV<br/>630 MB · 1.70M×94"] --> B["Bronze Parquet<br/>76 MB (-87.9%)"]
+    B --> C["Silver Panel<br/>924k rows · 5,155 hosp.<br/>Sunday-anchored + DQ flags"]
+    C --> D["Gold Features<br/>Past-only shift(1)<br/>Anti-leakage tested"]
+    D --> E1["Statistical (NB 05)<br/>IQR · Robust Z · 8w Roll Z"]
+    D --> E2["Unsupervised ML (NB 06)<br/>Isolation Forest · LOF"]
+    E1 --> F["3-Category Classifier<br/>Cat 1 · Cat 2 · Cat 3"]
     E2 --> F
-    F --> G1["Synthetic Shock Validation (NB 07)<br/>20,000 clean rows × 9 shock scenarios"]
-    F --> G2["Interactive Streamlit Dashboard<br/>dashboard/app.py (6 Analytical Views)"]
+    F --> G1["Synthetic Shock<br/>Validation (20k rows)"]
+    F --> G2["Streamlit Dashboard<br/>6 Analytical Views"]
 ```
 
 ---
