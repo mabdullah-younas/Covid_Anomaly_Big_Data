@@ -207,7 +207,40 @@ Defining persistent hospitals as those with `≥ 5` Category 1 operational anoma
 
 ---
 
-## 16. Discussion & Recommendations
+## 16. Advanced Anomaly Insights (Notebook 08 Extensions)
+
+Using additional verified fields from the 94-column HHS dataset (`inpatient_beds_7_day_avg` denominator shifts, COVID-19 ED visits, confirmed Influenza hospitalizations, county `fips_code`, and `is_metro_micro`), Notebook 08 uncovered four deeper operational and epidemiological anomaly patterns:
+
+### A. Demand-Driven vs. Supply/Staffing-Contraction Occupancy Anomalies
+Decomposing `13,783` high-occupancy (`>=80%`) Category 1 operational anomalies (`outputs/tables/adv_demand_vs_capacity_drivers.csv`) revealed that not all occupancy spikes are caused by rising patient counts:
+- **Sustained High-Occupancy Baseline:** `8,124` weeks (`58.94%`, `1,429` hospitals) — chronically high occupancy (`91.05%` median).
+- **Demand-Driven Patient Surges:** `3,776` weeks (`27.40%`, `1,204` hospitals) — occupied beds jumped `+17.54%` median vs. past 8-week baseline.
+- **Supply / Staffing-Contraction Driven:** `1,374` weeks (`9.97%`, `646` hospitals) — occupied beds actually *fell* (`-2.45%` median), while **staffed beds collapsed by `-27.54%` median**, pushing occupancy to `92.44%`.
+- **Compound (Surge + Capacity Drop):** `509` weeks (`3.69%`, `318` hospitals) — simultaneous `+21.52%` patient surge and `-28.00%` staffed-bed drop.
+
+![Demand vs Staffing Contraction Drivers](../outputs/figures/fig17_demand_vs_capacity_contraction.png)
+
+### B. Emergency Department (ED) Visits as a 1–2 Week Early-Warning Signal
+Evaluating `75,680` facility-level COVID-19 ED visit spike events (`>= +50%` vs. past 8-week median and `>= 20` visits, `outputs/tables/adv_ed_early_warning_lift.csv`) confirmed strong lead-lag predictive lift:
+- **Same Week (`t`):** `12.72%` Category 1 operational anomaly rate (**4.85×** baseline `2.62%`).
+- **Next Week (`t + 1`):** `14.33%` (**5.47×** risk lift).
+- **Two Weeks Later (`t + 2`):** `14.57%` (**5.56×** risk lift).
+
+![ED Early-Warning Lead-Lag and Lift](../outputs/figures/fig18_ed_early_warning_lead_lag.png)
+
+### C. Compound Respiratory ("Tripledemic") Surges: COVID-19 + Influenza
+Across October 2021 – February 2024 (`outputs/tables/adv_respiratory_regime_summary.csv`), **10,444 hospital-weeks** (`1,081` hospitals) experienced simultaneous COVID-19 (`>=10` daily avg) and Influenza (`>=5` daily avg) surges, reaching the **highest median utilization of any regime**: **87.00% inpatient occupancy** and **85.27% adult ICU occupancy** (vs. `63.81%` / `75.00%` at low baseline).
+
+![COVID-19 vs Influenza Compound Surges](../outputs/figures/fig19_covid_influenza_compound_surges.png)
+
+### D. County-Level Simultaneous Saturation & Metro vs. Rural Spillover
+Grouping hospitals by county `fips_code` (`outputs/tables/adv_county_saturation_summary.csv`) identified **342 unique counties** experiencing multi-hospital simultaneous saturation (`>=2` hospitals and `>=50%` of reporting county facilities simultaneously in Category 1 operational anomaly), eliminating local inter-hospital transfer buffers. Top recurring saturated counties include `FIPS 26147` (MI, 25 wks), `FIPS 48027` (TX, 24 wks, median occ `93.28%`), `FIPS 48251` (TX, 23 wks), and `FIPS 12083` (FL, 19 wks, median occ `93.02%`).
+
+![County Saturation and Metro vs Rural Waves](../outputs/figures/fig20_county_saturation_and_metro_rural.png)
+
+---
+
+## 17. Discussion & Recommendations
 
 1. **Adopt Hybrid Multi-Method Consensus Monitoring:** Neither statistical baselines nor Isolation Forest alone is sufficient. Combining hospital-specific past-only temporal baselines with multivariate Isolation Forest achieves >93% synthetic sensitivity on severe surges while dramatically reducing false alarms via multi-method consensus.
 2. **Audit Reporting Quality Before Escalation:** Healthcare authorities should automatically cross-check logical consistency (`COVID census <= occupied beds`), weekly coverage (`>= 5` days), and series alignment before treating a statistical spike as an emergency. State-level audits in high-Category-2 jurisdictions (e.g., GA, KY) could resolve recurring submission discrepancies.
@@ -215,7 +248,7 @@ Defining persistent hospitals as those with `≥ 5` Category 1 operational anoma
 
 ---
 
-## 17. Limitations & Future Work
+## 18. Limitations & Future Work
 
 - **Absence of Ground-Truth Labels:** The HHS dataset contains no verified labels of "true hospital crisis" vs. "data entry error." Statistical and ML anomalies are screening signals, not confirmed operational failures.
 - **Privacy Suppression Censoring (`-999999`):** Counts of 1–3 patients are systematically censored, disproportionately affecting small and rural Critical Access Hospitals.
@@ -224,13 +257,13 @@ Defining persistent hospitals as those with `≥ 5` Category 1 operational anoma
 
 ---
 
-## 18. Conclusion
+## 19. Conclusion
 
 This project demonstrates that rigorous data engineering—starting with raw schema verification, resolving the overlapping Friday/Sunday reporting series, and preserving privacy-suppression metadata—is just as decisive as model selection in Big Data Analytics. By uniting Polars/Parquet processing, leak-free temporal feature engineering, robust statistical baselines, and Isolation Forest within a transparent 3-category validation framework, we successfully isolated **24,174 high-confidence operational anomalies** and **2,214 reporting anomalies** across nearly one million U.S. hospital-week reports.
 
 ---
 
-## 19. References
+## 20. References
 
 1. U.S. Department of Health and Human Services (HHS) / Centers for Disease Control and Prevention (CDC). *COVID-19 Reported Patient Impact and Hospital Capacity by Facility*. HealthData.gov. https://healthdata.gov/
 2. Liu, F. T., Ting, K. M., & Zhou, Z.-H. (2008). *Isolation Forest*. Proceedings of the 2008 Eighth IEEE International Conference on Data Mining (ICDM), 413–422.

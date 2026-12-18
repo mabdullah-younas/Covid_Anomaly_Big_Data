@@ -16,6 +16,8 @@ data/raw/*.csv
 data/raw/*.parquet
 data/processed/*.parquet
 outputs/anomaly_results/*.parquet
+report/*.docx
+report/*.pptx
 
 # Keep directory structure in Git
 !data/raw/.gitkeep
