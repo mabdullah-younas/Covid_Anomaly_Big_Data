@@ -1,0 +1,5 @@
+occupancy_anomaly_driver,hospital_weeks,unique_hospitals,median_inpatient_occ_pct,median_used_beds_chg_pct,median_staffed_beds_chg_pct,median_covid_admissions,share_pct
+Sustained High-Occupancy Baseline,8124,1429,91.05,2.37,0.0,64.0,58.94
+Demand-Driven (Patient Surge),3776,1204,92.5,17.54,3.54,48.0,27.4
+Supply / Staffing Contraction Driven,1374,646,92.44,-2.45,-27.54,36.0,9.97
+Compound (Surge + Capacity Drop),509,318,91.53,21.52,-28.0,17.0,3.69

@@ -1,0 +1,21 @@
+year,occupancy_anomaly_driver,hospital_weeks
+2020,Compound (Surge + Capacity Drop),152
+2020,Demand-Driven (Patient Surge),866
+2020,Supply / Staffing Contraction Driven,399
+2020,Sustained High-Occupancy Baseline,1369
+2021,Compound (Surge + Capacity Drop),253
+2021,Demand-Driven (Patient Surge),1851
+2021,Supply / Staffing Contraction Driven,568
+2021,Sustained High-Occupancy Baseline,3764
+2022,Compound (Surge + Capacity Drop),76
+2022,Demand-Driven (Patient Surge),981
+2022,Supply / Staffing Contraction Driven,314
+2022,Sustained High-Occupancy Baseline,2855
+2023,Compound (Surge + Capacity Drop),16
+2023,Demand-Driven (Patient Surge),67
+2023,Supply / Staffing Contraction Driven,60
+2023,Sustained High-Occupancy Baseline,111
+2024,Compound (Surge + Capacity Drop),12
+2024,Demand-Driven (Patient Surge),11
+2024,Supply / Staffing Contraction Driven,33
+2024,Sustained High-Occupancy Baseline,25

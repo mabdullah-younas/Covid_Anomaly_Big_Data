@@ -66,5 +66,10 @@ To follow industry-standard Big Data Analytics practices, the project separates 
   - **2,214 Category 2 Reporting / Data-Quality Anomalies (0.24%)** — logical errors or `<5` day coverage.
   - **46,433 Category 3 Requires Further Investigation (5.03%)** — single-method or limited-history signals.
   - **Synthetic Validation Insight (great viva point!):** On single-dimension occupancy/bed-drop shocks, Isolation Forest alone has low recall (`15.6%–40.3%` on occupancy spikes) because 1 shifted feature is diluted in 10D space, whereas our **Hybrid (Temporal Robust Z OR Isolation Forest)** achieves **88.74%–99.52%** recall on severe/extreme shocks!
-- **Dashboard (`dashboard/app.py`):** Run `.\.venv\Scripts\streamlit.exe run dashboard/app.py` from the project root. Uses `@st.cache_data` on precomputed Parquet/CSV files so filters respond instantly.
+- **Notebook 08 (Advanced Anomaly Insights):**
+  - *Demand vs. Staffing Contraction:* `13.66%` (`1,883` weeks) of high-occupancy (`>=80%`) Category 1 anomalies involved sharp staffed-bed contractions (`9.97%` pure supply contraction with `-27.54%` median staffed-bed drop + `3.69%` compound).
+  - *ED Early-Warning Lead-Lag:* Across `75,680` facility ED spike events, Category 1 operational anomaly risk jumps **4.85×** same week (`12.72%`), **5.47×** at `t+1` (`14.33%`), and **5.56×** at `t+2` (`14.57%`) vs. `2.62%` baseline.
+  - *COVID + Influenza Compound Surges:* Compound surge weeks (`10,444` hospital-weeks, `1,081` hospitals) reach the highest median inpatient (`87.00%`) and adult ICU (`85.27%`) occupancy of any respiratory regime.
+  - *County Simultaneous Saturation:* `342` unique counties experienced multi-hospital simultaneous Category 1 saturation (`>=2` hospitals and `>=50%` of the county simultaneously surging).
+- **Dashboard (`dashboard/app.py`):** Run `.\.venv\Scripts\streamlit.exe run dashboard/app.py` from the project root. Now includes 7 sections (A–G) reading precomputed Parquet/CSV files via `@st.cache_data`.
 - **GitHub Readiness:** `.gitignore` automatically excludes `.venv/`, `data/raw/*.csv`, `data/processed/*.parquet`, and `outputs/anomaly_results/*.parquet` so `git init && git add . && git commit` stays lightweight and well under GitHub's 100 MB file limit.

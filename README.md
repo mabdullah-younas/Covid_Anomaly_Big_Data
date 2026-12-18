@@ -44,13 +44,14 @@ BDA_Covid_Project/
 │   ├── 04_feature_engineering.ipynb  # Leak-free Gold features + anti-leakage unit test
 │   ├── 05_statistical_anomalies.ipynb# Stratified IQR, Robust Z-Score & Temporal Rolling
 │   ├── 06_ml_anomaly_detection.ipynb # Isolation Forest (full panel) & LOF (50k sample)
-│   └── 07_results_and_validation.ipynb # Classification, persistence, synthetic validation
+│   ├── 07_results_and_validation.ipynb # Classification, persistence, synthetic validation
+│   └── 08_advanced_anomaly_insights.ipynb # Staffing contractions, ED lead-lag, flu co-surges & county saturation
 ├── outputs/
-│   ├── figures/                      # 16 publication-ready high-res PNG figures
-│   ├── tables/                       # Summary CSVs, audits & ranked hospital tables
+│   ├── figures/                      # 20 publication-ready high-res PNG figures
+│   ├── tables/                       # Summary CSVs, audits, ranked hospitals & advanced insight tables
 │   └── anomaly_results/              # Precomputed Parquet results & model comparison CSV
 ├── dashboard/
-│   └── app.py                        # Interactive 6-section Streamlit dashboard
+│   └── app.py                        # Interactive 7-section Streamlit dashboard
 └── report/
     └── final_report.md               # Complete academic research report
 ```
@@ -84,6 +85,7 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/04_feature_enginee
 jupyter nbconvert --to notebook --execute --inplace notebooks/05_statistical_anomalies.ipynb
 jupyter nbconvert --to notebook --execute --inplace notebooks/06_ml_anomaly_detection.ipynb
 jupyter nbconvert --to notebook --execute --inplace notebooks/07_results_and_validation.ipynb
+jupyter nbconvert --to notebook --execute --inplace notebooks/08_advanced_anomaly_insights.ipynb
 ```
 
 ### 4. Launch the Interactive Dashboard

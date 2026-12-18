@@ -49,6 +49,24 @@ def load_summary_tables():
     tables["temporal_anomalies"]["collection_week"] = pd.to_datetime(
         tables["temporal_anomalies"]["collection_week"]
     )
+    # Optional Notebook 08 Advanced Insights tables
+    adv_files = {
+        "adv_drivers": "adv_demand_vs_capacity_drivers.csv",
+        "adv_drivers_yearly": "adv_demand_vs_capacity_yearly.csv",
+        "adv_ed_lag": "adv_ed_lead_lag_correlation.csv",
+        "adv_ed_lift": "adv_ed_early_warning_lift.csv",
+        "adv_resp_weekly": "adv_respiratory_cocirculation_weekly.csv",
+        "adv_resp_regime": "adv_respiratory_regime_summary.csv",
+        "adv_county_sat": "adv_county_saturation_summary.csv",
+        "adv_metro_rural": "adv_metro_vs_rural_weekly.csv",
+    }
+    for key, fname in adv_files.items():
+        fpath = config.TABLES_DIR / fname
+        if fpath.exists():
+            df_tmp = pd.read_csv(fpath)
+            if "collection_week" in df_tmp.columns:
+                df_tmp["collection_week"] = pd.to_datetime(df_tmp["collection_week"])
+            tables[key] = df_tmp
     return tables
 
 
@@ -131,6 +149,7 @@ section = st.sidebar.radio(
         "D. Hospital Analysis",
         "E. Anomaly Explorer",
         "F. Model Comparison & Validation",
+        "G. Advanced Anomaly Insights",
     ],
 )
 
@@ -419,3 +438,174 @@ elif section == "F. Model Comparison & Validation":
 
     st.subheader("Threshold Sensitivity Analysis")
     st.dataframe(tables["sensitivity"], use_container_width=True, hide_index=True)
+
+# ---------------------------------------------------------------------------
+# SECTION G: ADVANCED ANOMALY INSIGHTS (NOTEBOOK 08)
+# ---------------------------------------------------------------------------
+elif section == "G. Advanced Anomaly Insights":
+    st.title("Advanced Anomaly Insights (Deep-Dive Extensions)")
+    st.markdown(
+        "Four deeper operational and epidemiological anomaly analyses built in **Notebook 08** using "
+        "additional verified columns from the 94-column HHS dataset."
+    )
+
+    if "adv_drivers" not in tables:
+        st.warning("Advanced insight tables not found. Run `notebooks/08_advanced_anomaly_insights.ipynb` first.")
+        st.stop()
+
+    tab1, tab2, tab3, tab4 = st.tabs([
+        "1. Demand vs. Staffing Contraction",
+        "2. ED Early-Warning Lead-Lag",
+        "3. COVID + Influenza Compound Surges",
+        "4. County Saturation & Metro vs. Rural",
+    ])
+
+    # --- Tab 1: Demand vs. Staffing Contraction ---
+    with tab1:
+        st.subheader("Decomposing High-Occupancy (>=80%) Category 1 Anomalies")
+        st.caption(
+            "Separates occupancy spikes caused by rising patient volume (numerator surge) from those caused by "
+            "sudden drops in staffed beds (denominator contraction, e.g., nurse staffing shortages or wing closures)."
+        )
+        drv = tables["adv_drivers"]
+        supply_row = drv[drv["occupancy_anomaly_driver"].str.contains("Supply")].iloc[0]
+        comp_row = drv[drv["occupancy_anomaly_driver"].str.contains("Compound")].iloc[0]
+        dem_row = drv[drv["occupancy_anomaly_driver"].str.contains("Demand")].iloc[0]
+
+        k1, k2, k3, k4 = st.columns(4)
+        k1.metric("Demand-Driven Surges", f"{int(dem_row['hospital_weeks']):,}", f"{dem_row['share_pct']}%")
+        k2.metric("Supply/Staffing Contractions", f"{int(supply_row['hospital_weeks']):,}", f"{supply_row['share_pct']}%")
+        k3.metric("Compound (Surge + Drop)", f"{int(comp_row['hospital_weeks']):,}", f"{comp_row['share_pct']}%")
+        k4.metric("Median Staffed-Bed Drop (Supply)", f"{supply_row['median_staffed_beds_chg_pct']:.1f}%", f"Occ: {supply_row['median_inpatient_occ_pct']:.1f}%")
+
+        c1, c2 = st.columns(2)
+        with c1:
+            fig_d = px.bar(
+                drv.sort_values("hospital_weeks"),
+                x="hospital_weeks",
+                y="occupancy_anomaly_driver",
+                orientation="h",
+                text="share_pct",
+                color="occupancy_anomaly_driver",
+                title="High-Occupancy Anomaly Drivers (Hospital-Weeks)",
+                labels={"hospital_weeks": "Hospital-Weeks", "occupancy_anomaly_driver": ""},
+            )
+            fig_d.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
+            fig_d.update_layout(showlegend=False, height=380)
+            st.plotly_chart(fig_d, use_container_width=True)
+
+        with c2:
+            yr_df = tables["adv_drivers_yearly"].copy()
+            fig_dy = px.bar(
+                yr_df,
+                x="year",
+                y="hospital_weeks",
+                color="occupancy_anomaly_driver",
+                barmode="stack",
+                title="Annual Evolution of Occupancy Anomaly Drivers (2020–2024)",
+                labels={"year": "Year", "hospital_weeks": "Hospital-Weeks", "occupancy_anomaly_driver": "Driver"},
+            )
+            fig_dy.update_layout(height=380)
+            st.plotly_chart(fig_dy, use_container_width=True)
+
+        st.dataframe(drv, use_container_width=True, hide_index=True)
+
+    # --- Tab 2: ED Early-Warning Lead-Lag ---
+    with tab2:
+        st.subheader("Emergency Department (ED) Visits as a 1–2 Week Early-Warning Signal")
+        lift = tables["adv_ed_lift"]
+        lag = tables["adv_ed_lag"]
+
+        m1, m2, m3 = st.columns(3)
+        m1.metric("ED Spike Events Analyzed", f"{int(lift['ed_spike_events_n'].iloc[0]):,}")
+        m2.metric("Next-Week (t+1) Risk Lift", f"{lift.iloc[1]['risk_lift_ratio']:.2f}x", f"{lift.iloc[1]['cat1_rate_after_ed_spike_pct']:.2f}% vs {lift.iloc[1]['baseline_cat1_rate_pct']:.2f}%")
+        m3.metric("Two-Week (t+2) Risk Lift", f"{lift.iloc[2]['risk_lift_ratio']:.2f}x", f"{lift.iloc[2]['cat1_rate_after_ed_spike_pct']:.2f}% vs {lift.iloc[2]['baseline_cat1_rate_pct']:.2f}%")
+
+        c1, c2 = st.columns(2)
+        with c1:
+            fig_lag = go.Figure()
+            fig_lag.add_trace(go.Scatter(x=lag["ed_lead_weeks"], y=lag["corr_with_covid_admissions"], mode="lines+markers", name="vs. COVID Admissions"))
+            fig_lag.add_trace(go.Scatter(x=lag["ed_lead_weeks"], y=lag["corr_with_cat1_anomalies"], mode="lines+markers", name="vs. Cat 1 Anomalies"))
+            fig_lag.add_vline(x=0, line_dash="dash", line_color="gray")
+            fig_lag.update_layout(title="National Lead-Lag Correlation (Positive = ED Leads)", xaxis_title="ED Lead (Weeks)", yaxis_title="Pearson r", height=380)
+            st.plotly_chart(fig_lag, use_container_width=True)
+
+        with c2:
+            fig_lift = go.Figure()
+            fig_lift.add_trace(go.Bar(name="Panel Baseline (%)", x=lift["horizon"], y=lift["baseline_cat1_rate_pct"], marker_color="#aec7e8"))
+            fig_lift.add_trace(go.Bar(name="After Facility ED Spike (%)", x=lift["horizon"], y=lift["cat1_rate_after_ed_spike_pct"], marker_color="#d62728"))
+            fig_lift.update_layout(barmode="group", title="Category 1 Operational Anomaly Probability After ED Spike", yaxis_title="Probability (%)", height=380)
+            st.plotly_chart(fig_lift, use_container_width=True)
+
+        st.dataframe(lift, use_container_width=True, hide_index=True)
+
+    # --- Tab 3: COVID + Influenza Compound Surges ---
+    with tab3:
+        st.subheader("Compound Respiratory ('Tripledemic') Surges: COVID-19 + Influenza")
+        rw = tables["adv_resp_weekly"]
+        rw_sub = rw[rw["collection_week"] >= "2021-10-01"]
+        reg = tables["adv_resp_regime"]
+
+        fig_r = go.Figure()
+        fig_r.add_trace(go.Scatter(x=rw_sub["collection_week"], y=rw_sub["nat_covid_inpatient_avg"], name="COVID-19 Adult Inpatient (Daily Avg)", line=dict(color="#1f77b4", width=2)))
+        fig_r.add_trace(go.Scatter(x=rw_sub["collection_week"], y=rw_sub["nat_flu_inpatient_avg"], name="Influenza Inpatient (Daily Avg)", line=dict(color="#ff7f0e", width=2), fill="tozeroy"))
+        fig_r.update_layout(title="National COVID-19 vs. Influenza Inpatient Co-Circulation (Oct 2021 – Feb 2024)", yaxis_title="Daily Average Hospitalized Patients", height=380)
+        st.plotly_chart(fig_r, use_container_width=True)
+
+        c1, c2 = st.columns([1.15, 1])
+        with c1:
+            fig_reg = go.Figure()
+            fig_reg.add_trace(go.Bar(name="Median Inpatient Occ (%)", y=reg["respiratory_regime"], x=reg["median_inpatient_occ_pct"], orientation="h", marker_color="#2ca02c"))
+            fig_reg.add_trace(go.Bar(name="Median Adult ICU Occ (%)", y=reg["respiratory_regime"], x=reg["median_icu_occ_pct"], orientation="h", marker_color="#d62728"))
+            fig_reg.update_layout(barmode="group", title="Occupancy Under Compound vs. Single-Pathogen Regimes", xaxis_title="Median Occupancy (%)", height=360)
+            st.plotly_chart(fig_reg, use_container_width=True)
+        with c2:
+            st.markdown("**Respiratory Regime Summary (Oct 2021 – Feb 2024)**")
+            st.dataframe(reg, use_container_width=True, hide_index=True)
+
+    # --- Tab 4: County Saturation & Metro vs. Rural ---
+    with tab4:
+        st.subheader("County-Level Simultaneous Saturation & Metro vs. Rural Spillover")
+        csat = tables["adv_county_sat"]
+        mr = tables["adv_metro_rural"]
+
+        s1, s2, s3 = st.columns(3)
+        s1.metric("Unique Saturated Counties", f"{len(csat):,}")
+        s2.metric("Total County Saturation Weeks", f"{int(csat['saturation_weeks'].sum()):,}")
+        s3.metric("Top County Saturation Weeks", f"{int(csat['saturation_weeks'].max())} wks", f"FIPS {csat.iloc[0]['fips_code']} ({csat.iloc[0]['state']})")
+
+        c1, c2 = st.columns(2)
+        with c1:
+            mr_plot = mr.copy()
+            mr_plot["Setting"] = mr_plot["is_metro_micro"].map({True: "Metro / Micro", False: "Rural (Non-Metro)"})
+            fig_mr = px.line(
+                mr_plot,
+                x="collection_week",
+                y="cat1_rate_pct",
+                color="Setting",
+                title="Metro/Micro vs. Rural Category 1 Operational Anomaly Rate (%)",
+                labels={"collection_week": "Collection Week", "cat1_rate_pct": "Operational Anomaly Rate (%)"},
+            )
+            fig_mr.update_layout(height=390)
+            st.plotly_chart(fig_mr, use_container_width=True)
+
+        with c2:
+            top15_c = csat.head(15).copy()
+            top15_c["county"] = "FIPS " + top15_c["fips_code"].astype(str) + " (" + top15_c["state"] + ")"
+            fig_cs = px.bar(
+                top15_c.iloc[::-1],
+                x="saturation_weeks",
+                y="county",
+                orientation="h",
+                color="median_occ_during_saturation",
+                color_continuous_scale="Reds",
+                title="Top 15 Counties by Simultaneous Multi-Hospital Saturation Weeks",
+                labels={"saturation_weeks": "Saturation Weeks", "county": "", "median_occ_during_saturation": "Median Occ %"},
+            )
+            fig_cs.update_layout(height=390)
+            st.plotly_chart(fig_cs, use_container_width=True)
+
+        st.markdown("**Searchable County Saturation Table (All 342 Affected Counties)**")
+        st_filter = st.multiselect("Filter by State", sorted(csat["state"].unique().tolist()), default=[])
+        csat_show = csat[csat["state"].isin(st_filter)] if st_filter else csat
+        st.dataframe(csat_show, use_container_width=True, height=340, hide_index=True)

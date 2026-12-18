@@ -1,0 +1,5 @@
+respiratory_regime,hospital_weeks,unique_hospitals,median_inpatient_occ_pct,median_icu_occ_pct,cat1_anomaly_rate_pct
+Compound Surge (COVID >=10 & Flu >=5),10444,1081,87.0,85.27,2.86
+"COVID-Dominant Surge (COVID >=10, Flu <5)",84979,2693,84.38,84.91,9.26
+"Influenza-Dominant Surge (Flu >=5, COVID <10)",6640,1399,82.06,81.58,0.48
+Low / Baseline Respiratory Burden,517248,5089,63.81,75.0,0.28

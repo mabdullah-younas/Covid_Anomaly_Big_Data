@@ -1,0 +1,4 @@
+horizon,cat1_rate_after_ed_spike_pct,baseline_cat1_rate_pct,risk_lift_ratio,ed_spike_events_n
+Same Week (t),12.72,2.62,4.85,75680
+Next Week (t + 1),14.33,2.62,5.47,75680
+Two Weeks Later (t + 2),14.57,2.62,5.56,75680
